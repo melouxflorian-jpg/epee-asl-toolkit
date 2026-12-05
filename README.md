@@ -6,13 +6,17 @@
 [![Code License](https://img.shields.io/badge/Code-MIT-green?style=flat-square)](LICENSE)
 [![Data License](https://img.shields.io/badge/Data-CC%20BY--NC--SA%204.0-blue?style=flat-square)](https://huggingface.co/datasets/CLERC-DATA/epee)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square)](https://www.python.org/)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22081248-1682D4?style=flat-square)](https://doi.org/10.5281/zenodo.22081248)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23587708-1682D4?style=flat-square)](https://doi.org/10.5281/zenodo.23587708)
 
-Épée is an open, AI-grade ASL corpus: **1,200 clips, 71 minutes of signing, 6 native Deaf signers**,
-released as MediaPipe keypoints with expert gloss segmentation. Five of the six signers cover a
-**parallel grid of 201 phrases** - the same sentence, signed by each of them - which makes it one of
-the few public sign language datasets where signer variation can be isolated from phrase variation.
-The sixth signer contributes 200 declarative sentences on a separate prompt set, a second register.
+Épée is an open, AI-grade ASL corpus: **2,400 clips, 180 minutes of signing, 8 Deaf signers**
+(v0.4, October 2026), released as MediaPipe keypoints with expert gloss segmentation. Five of the
+eight signers cover a **parallel grid of 302 phrases** - the same sentence, signed by each of them -
+which makes it one of the few public sign language datasets where signer variation can be isolated
+from phrase variation. The other three (FOXTROT, GOLF, HOTEL) each contribute 300 sentences on their
+own prompt sets, disjoint from the grid and from each other.
+
+v0.4 also fixes the hand slots of every earlier release: if you trained on v0.1 to v0.3, re-download
+(see the dataset card's correction note).
 
 This repo is the code that makes it usable in five minutes.
 
@@ -33,7 +37,7 @@ Clips are downloaded lazily from the Hub and cached, so nothing is pulled until 
 ```python
 import epee
 
-clip = epee.load_clip("clerc_v03_0002")
+clip = epee.load_clip("clerc_v04_0002")
 
 clip.text_en           # "Do you see?"
 clip.signer_id         # "ALPHA"
@@ -93,18 +97,21 @@ From the dataset's own [BENCHMARK.md](https://huggingface.co/datasets/CLERC-DATA
 
 | Training signers | Accuracy on an unseen signer | Macro-F1 |
 |---|---|---|
-| 1 | 29% | 0.17 |
-| 2 | 47% | 0.30 |
-| 3 | 57% | 0.39 |
-| 4 | 63% | 0.47 |
-| 5 | 65% | 0.51 |
-| **6** | **69%** | **0.57** |
+| 1 | 42% | 0.28 |
+| 2 | 64% | 0.52 |
+| 3 | 67% | 0.57 |
+| 4 | 73% | 0.65 |
+| 5 | 75% | 0.67 |
+| 6 | 77% | 0.69 |
+| 7 | 79% | 0.71 |
+| **8** | **81%** | **0.74** |
 
-Chance is 4.2%. A signer the model *has* seen scores 73%, so the stranger gap closes from 43 points
-at one training signer to **3 points at six**. The curve has not flattened, in signers or in data.
+Chance is 4.2%. A signer the model *has* seen scores 83%, so at eight training signers the stranger
+gap is **1 point**. Second stranger: 69%. These v0.4 numbers are not comparable to the v0.3 table,
+which was measured with crossed hand slots; BENCHMARK.md separates the correction from the new data.
 
 **Sign language AI is data-bound, not model-bound.** A bigger model does not close the
-one-signer-to-six-signer gap, because it is a property of the data.
+one-signer-to-eight-signer gap, because it is a property of the data.
 
 ---
 
@@ -157,10 +164,10 @@ licensing and access to the full multi-signer corpus: **[florian@clerc.io](mailt
 
 ```bibtex
 @misc{clerc_epee_2026,
-  title  = {CLERC Épée v0.3: A Multi-Signer ASL Keypoint Corpus},
+  title  = {CLERC Épée v0.4: Sign Language Data Layer},
   author = {Meloux, Florian},
   year   = {2026},
-  doi    = {10.5281/zenodo.22081248},
+  doi    = {10.5281/zenodo.23587708},
   url    = {https://huggingface.co/datasets/CLERC-DATA/epee}
 }
 ```

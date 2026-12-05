@@ -23,10 +23,10 @@ LOWER_BODY = slice(54, 64)
 EYES_MOUTH = slice(64, 92)
 HEAD_OVAL = slice(92, 128)
 
-# All six signers in the release. GRID_SIGNERS are the five on the parallel
-# grid; FOXTROT was recorded on a disjoint prompt set (a second, declarative
-# register) so he has no rendering of the grid phrases.
-SIGNERS = ("ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO", "FOXTROT")
+# All eight signers in the release (v0.4). GRID_SIGNERS are the five on the
+# parallel grid; FOXTROT, GOLF and HOTEL were each recorded on their own
+# disjoint prompt set, so they have no rendering of the grid phrases.
+SIGNERS = ("ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO", "FOXTROT", "GOLF", "HOTEL")
 GRID_SIGNERS = ("ALPHA", "BRAVO", "CHARLIE", "DELTA", "ECHO")
 
 
@@ -109,7 +109,7 @@ def load_metadata():
 
 
 def load_clip(clip_id: str) -> Clip:
-    """Load a single clip by id, e.g. 'clerc_v03_0001'."""
+    """Load a single clip by id, e.g. 'clerc_v04_0001'."""
     with open(_fetch(f"annotations/{clip_id}.json")) as fh:
         ann = json.load(fh)
     kp = np.load(_fetch(f"keypoints/{clip_id}.npy"))
