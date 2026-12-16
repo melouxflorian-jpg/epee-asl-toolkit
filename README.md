@@ -30,6 +30,13 @@ cd epee-asl-toolkit
 pip install -r requirements.txt
 ```
 
+Épée is free but gated: once, open the [dataset page](https://huggingface.co/datasets/CLERC-DATA/epee),
+fill in the short access form (access is instant), then log in on your machine:
+
+```bash
+hf auth login
+```
+
 Clips are downloaded lazily from the Hub and cached, so nothing is pulled until you ask for it.
 
 ## Quickstart
@@ -86,7 +93,7 @@ horizontal signing space**, and gloss orders that differ between signers - `YOU 
 This is the variance a model trained on one signer never sees, and it is why single-signer sign
 language datasets do not transfer.
 
-![cross-signer benchmark](https://huggingface.co/datasets/CLERC-DATA/epee/resolve/main/benchmark.png)
+![cross-signer benchmark](docs/benchmark.png)
 
 ---
 

@@ -15,6 +15,12 @@ import numpy as np
 
 REPO_ID = "CLERC-DATA/epee"
 
+ACCESS_HELP = (
+    "Épée is free but gated on Hugging Face. Once: open "
+    f"https://huggingface.co/datasets/{REPO_ID}, fill in the short access form "
+    "(access is instant), then run `hf auth login` in a terminal and retry."
+)
+
 # Keypoint layout: 128 landmarks per frame, (n_frames, 128, 3)
 LEFT_HAND = slice(0, 21)
 RIGHT_HAND = slice(21, 42)
@@ -83,12 +89,26 @@ def base_gloss(gloss: str) -> str:
     return re.sub(r"_\d+$", "", gloss)
 
 
+class EpeeAccessError(PermissionError):
+    """The Hub refused the download: access form not filled in, or not logged in."""
+
+
+def _from_hub(download, **kwargs) -> Path:
+    """Run one huggingface_hub download call, with a clear message if the gate refuses it."""
+    from huggingface_hub.utils import GatedRepoError
+
+    try:
+        return Path(download(repo_id=REPO_ID, repo_type="dataset", **kwargs))
+    except GatedRepoError as exc:
+        raise EpeeAccessError(ACCESS_HELP) from exc
+
+
 @lru_cache(maxsize=2048)
 def _fetch(filename: str) -> Path:
     """Download one file from the Hub, cached locally after the first call."""
     from huggingface_hub import hf_hub_download
 
-    return Path(hf_hub_download(repo_id=REPO_ID, repo_type="dataset", filename=filename))
+    return _from_hub(hf_hub_download, filename=filename)
 
 
 def download_all() -> Path:
@@ -98,7 +118,7 @@ def download_all() -> Path:
     """
     from huggingface_hub import snapshot_download
 
-    return Path(snapshot_download(repo_id=REPO_ID, repo_type="dataset"))
+    return _from_hub(snapshot_download)
 
 
 def load_metadata():
